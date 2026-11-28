@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="game-wrapper">
     <!-- 스크린 리더 상태 발표 (a11y) -->
     <div class="sr-only" role="status" aria-live="polite">{{ srAnnouncement }}</div>
@@ -40,7 +40,7 @@
           :aria-label="opt.name"
           @click="selectAnswer(opt)"
         >
-          <span class="color-label">{{ opt.name }}</span>
+          <span v-if="showLabels" class="color-label">{{ opt.name }}</span>
         </button>
       </div>
       <Transition name="pop">
@@ -104,6 +104,7 @@ const displayText = ref('')
 const displayColor = ref('')
 const correctHex = ref('')
 const options = ref([])
+const showLabels = computed(() => round.value < 12)
 
 let timerInterval = null
 let gameStartTime = 0
