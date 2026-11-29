@@ -145,22 +145,26 @@ function setupRound() {
   clearTimeout(roundClearTimeout)
   roundClear.value = false
 
-  gameStartTime = Date.now()
   const selected = shuffle(EMOJIS).slice(0, totalPairs.value)
   const pairs = shuffle([...selected, ...selected])
   cards.value = pairs.map(emoji => ({ emoji, flipped: false, matched: false }))
 
+  clearInterval(timerInterval)
+
   // 라운드 시작 미리보기: 전체 카드를 잠깐 공개 (라운드가 오를수록 짧아짐)
+  // 미리보기 시간은 라운드 시간에 포함하지 않음 — 미리보기 종료 후 타이머 시작 (공정성)
   previewing.value = true
   clearTimeout(previewTimeout)
-  previewTimeout = setTimeout(() => { previewing.value = false }, Math.max(900, 2300 - round.value * 300))
-
-  const timer = setInterval(() => {
-    const elapsed = Math.floor((Date.now() - gameStartTime) / 1000)
-    timeLeft.value = Math.max(0, timeLimit.value - elapsed)
-    if (timeLeft.value <= 0) endGame()
-  }, 250)
-  timerInterval = timer
+  previewTimeout = setTimeout(() => {
+    previewing.value = false
+    gameStartTime = Date.now()
+    const timer = setInterval(() => {
+      const elapsed = Math.floor((Date.now() - gameStartTime) / 1000)
+      timeLeft.value = Math.max(0, timeLimit.value - elapsed)
+      if (timeLeft.value <= 0) endGame()
+    }, 250)
+    timerInterval = timer
+  }, Math.max(900, 2300 - round.value * 300))
 }
 
 function flipCard(index) {
