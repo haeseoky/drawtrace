@@ -222,8 +222,9 @@ function resetStage() {
   // Clear timed effects
   clearAllEffects()
 
-  // Reset speed to base — speedup item effect does not carry across stages
-  speedMultiplier = 1
+  // speedup 아이템 효과는 스테이지 간 유지되지 않음 — 스테이지 기본 속도로 리셋
+  // 스테이지가 오를수록 볼 기본 속도 상승 (스테이지당 +5%, 최대 +40%) — 후반부 템포 체감 개선
+  speedMultiplier = 1 + Math.min((stage.value - 1) * 0.05, 0.4)
 
   // 캔버스 리사이즈 시 그라디언트 캐시 무효화
   brickGradCache.clear()
